@@ -85,6 +85,88 @@
       margin-bottom: 35px;
       border-bottom: 4px solid #d9534f;
     }
+
+    #products img {
+      cursor: zoom-in;
+    }
+    .sos-lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      z-index: 10050;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .sos-lightbox-backdrop.open {
+      display: flex;
+    }
+    .sos-lightbox-panel {
+      position: relative;
+      max-width: 92vw;
+      max-height: 88vh;
+      background: #141414;
+      border: 1px solid #333;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.75);
+      overflow: auto;
+    }
+    .sos-lightbox-img {
+      max-width: 100%;
+      max-height: 72vh;
+      width: auto;
+      height: auto;
+      display: block;
+      margin: 0 auto 12px auto;
+      transition: transform 0.2s ease;
+      transform-origin: center center;
+      cursor: zoom-in;
+    }
+    .sos-lightbox-img.zoomed {
+      transform: scale(1.85);
+      cursor: zoom-out;
+    }
+    .sos-lightbox-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: #eee;
+      font-size: 0.9em;
+    }
+    .sos-lightbox-btn {
+      background: #222;
+      color: #fff;
+      border: 1px solid #555;
+      padding: 6px 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+      font-size: 0.78em;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      border-radius: 0;
+    }
+    .sos-lightbox-btn:hover {
+      background: #d9534f;
+      border-color: #d9534f;
+    }
+    .sos-lightbox-close {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 28px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+    .sos-lightbox-close:hover {
+      color: #d9534f;
+    }
   </style>
 
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
@@ -853,6 +935,92 @@
   <script src="js/cart.js"></script>
   <script src="js/scrolling-nav.js"></script>
 
+<!-- Click-to-Zoom Lightbox Modal -->
+  <div id="sosLightbox" class="sos-lightbox-backdrop" role="dialog" aria-modal="true" aria-label="Fingerboard Photo Preview">
+    <div class="sos-lightbox-panel" id="sosLightboxPanel">
+      <button type="button" class="sos-lightbox-close" id="sosLightboxClose" aria-label="Close preview">&times;</button>
+      <img id="sosLightboxImg" class="sos-lightbox-img" src="" alt="" />
+      <div class="sos-lightbox-bar">
+        <span id="sosLightboxCaption" style="text-align: left; color: #ccc;"></span>
+        <button type="button" class="sos-lightbox-btn" id="sosLightboxZoomBtn">Zoom 1.85x</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const backdrop = document.getElementById("sosLightbox");
+      const panel = document.getElementById("sosLightboxPanel");
+      const modalImg = document.getElementById("sosLightboxImg");
+      const captionEl = document.getElementById("sosLightboxCaption");
+      const closeBtn = document.getElementById("sosLightboxClose");
+      const zoomBtn = document.getElementById("sosLightboxZoomBtn");
+
+      if (!backdrop || !modalImg) return;
+
+      let isZoomed = false;
+
+      function setZoom(zoomState) {
+        isZoomed = Boolean(zoomState);
+        modalImg.classList.toggle("zoomed", isZoomed);
+        zoomBtn.textContent = isZoomed ? "Reset Zoom" : "Zoom 1.85x";
+      }
+
+      function openLightbox(imgEl) {
+        setZoom(false);
+        modalImg.src = imgEl.currentSrc || imgEl.src;
+        modalImg.alt = imgEl.alt || "Fingerboard preview";
+
+        const card = imgEl.closest(".col-lg-4, .col-lg-6, .col-md-6, .col-md-8");
+        const deckTitle = card && card.querySelector("h4") ? card.querySelector("h4").textContent.trim() : "";
+        const photoAlt = (imgEl.alt || "").trim();
+        captionEl.textContent = deckTitle && photoAlt
+          ? deckTitle + " — " + photoAlt
+          : (deckTitle || photoAlt || "SKATE or SPLIT Deck Preview");
+
+        backdrop.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeLightbox() {
+        backdrop.classList.remove("open");
+        setZoom(false);
+        document.body.style.overflow = "";
+        modalImg.src = "";
+      }
+
+      document.addEventListener("click", function (e) {
+        const clickedImg = e.target.closest("#products img");
+        if (clickedImg) {
+          e.preventDefault();
+          openLightbox(clickedImg);
+          return;
+        }
+        if (e.target === backdrop) {
+          closeLightbox();
+        }
+      });
+
+      closeBtn.addEventListener("click", closeLightbox);
+      zoomBtn.addEventListener("click", function () {
+        setZoom(!isZoomed);
+      });
+      modalImg.addEventListener("click", function (e) {
+        e.stopPropagation();
+        setZoom(!isZoomed);
+      });
+      panel.addEventListener("click", function (e) {
+        e.stopPropagation();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && backdrop.classList.contains("open")) {
+          closeLightbox();
+        }
+      });
+    })();
+  </script>
+  
   <!-- Category & Subcategory Filter Logic -->
   <script>
     (function () {
