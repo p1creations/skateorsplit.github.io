@@ -7,6 +7,7 @@
     "https://firestore.googleapis.com/v1/projects/" +
     PROJECT_ID +
     "/databases/(default)/documents/sos_inventory?pageSize=200";
+  const CARD_SELECTOR = ".col-lg-4, .col-lg-3, .col-lg-6, .col-md-6, .col-md-8";
 
   let cart = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
   // Map of itemId -> stock number (only contains items that exist in sos_inventory)
@@ -184,11 +185,12 @@
 
     const isMerchShopPage = pageUrl.includes("shopii") || pageTitle.includes("merch");
     const buyButtons = document.querySelectorAll("#products a.btn-danger");
+    let cartPricesUpdated = false;
 
     buyButtons.forEach(function (btn, index) {
       if (btn.textContent.trim().toUpperCase() !== "BUY NOW") return;
 
-      const card = btn.closest(".col-lg-4, .col-lg-3, .col-md-6");
+      const card = btn.closest(CARD_SELECTOR);
       if (!card) return;
 
       const titleEl = card.querySelector("h4");
@@ -208,6 +210,17 @@
 
       const imgSrc = imgEl ? new URL(imgEl.getAttribute("src"), window.location.href).href : "";
       const baseId = baseTitle.replace(/\s+/g, "-").toLowerCase();
+
+      // Sync any cached localStorage cart items to the latest live HTML price
+      cart.forEach(function (cartItem) {
+        if (
+          (cartItem.id === baseId || cartItem.id.startsWith(baseId + "-")) &&
+          cartItem.price !== price
+        ) {
+          cartItem.price = price;
+          cartPricesUpdated = true;
+        }
+      });
 
       let sizeSelect = null;
       if (isMerchShopPage) {
@@ -271,6 +284,10 @@
       });
     });
 
+    if (cartPricesUpdated) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+    }
+
     syncProductButtons();
   }
 
@@ -297,7 +314,7 @@
     buyButtons.forEach(function (btn) {
       const isUnique = btn.dataset.isUnique === "true";
       const baseId = btn.dataset.baseId;
-      const card = btn.closest(".col-lg-4, .col-lg-3, .col-md-6");
+      const card = btn.closest(CARD_SELECTOR);
       const sizeSelect = card ? card.querySelector("select.sos-size-select") : null;
       const activeId = sizeSelect ? baseId + "-" + sizeSelect.value : baseId;
 
@@ -356,7 +373,12 @@
     listEl.innerHTML = cart.map(function (item, idx) {
       const lineTotal = item.price * item.quantity;
       subtotal += lineTotal;
-      const subLabel = item.size ? "Size: " + item.size : "Custom 5-Ply Deck";
+      const isSevenPly = (item.name || "").toLowerCase().includes("7-ply");
+      const subLabel = item.size
+        ? "Size: " + item.size
+        : isSevenPly
+          ? "Custom 7-Ply Deck"
+          : "Custom 5-Ply Deck";
       const stockLimit = getStockLimit(item.id, item.isUnique);
       const atMax = item.quantity >= stockLimit;
 
