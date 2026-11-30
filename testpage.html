@@ -78,18 +78,12 @@
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
-    .sos-placeholder-box {
-      height: 220px;
-      background: #f1f1f1;
-      border: 2px dashed #ccc;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #888;
-      font-weight: bold;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 15px;
+    .sos-7ply-banner {
+      background: #111;
+      color: #fff;
+      padding: 28px 20px;
+      margin-bottom: 35px;
+      border-bottom: 4px solid #d9534f;
     }
   </style>
 
@@ -191,6 +185,7 @@
               <button type="button" class="sos-sub-btn active" data-sub="all" data-parent="all">All Categories</button>
 
               <!-- Series II Subcategories -->
+              <button type="button" class="sos-sub-btn" data-sub="s2-7ply" data-parent="series2">7-Ply Series (II)</button>
               <button type="button" class="sos-sub-btn" data-sub="s2-dyed" data-parent="series2">Dyed Plies (II)</button>
               <button type="button" class="sos-sub-btn" data-sub="s2-exotic" data-parent="series2">Exotic Veneer (II)</button>
 
@@ -211,62 +206,101 @@
       </div>
 
       <!-- ========================================================= -->
-      <!-- SERIES II: DYED PLIES (PLACEHOLDERS)                      -->
+      <!-- SERIES II: 7-PLY SERIES (FEATURED BANNER)                 -->
       <!-- ========================================================= -->
-      <div class="sos-cat-section" data-series="series2" data-sub="s2-dyed">
+      <div class="sos-cat-section" data-series="series2" data-sub="s2-7ply">
         <div class="row justify-content-center" style="margin-top: 20px;">
-          <div class="col-lg-8">
-            <span class="label label-danger" style="font-size: 0.8em; letter-spacing: 1px;">SERIES II</span>
-            <h2 class="textColorBlack" style="text-transform: uppercase; font-weight: bold; margin-top: 8px; margin-bottom: 6px;">Dyed Plies &mdash; Series II</h2>
-            <p class="lead text-muted" style="margin-bottom: 40px;">Fresh Series II dyed ply runs, including wide shapes and 7-ply builds. Dropping soon.</p>
+          <div class="col-lg-10">
+            <div class="sos-7ply-banner">
+              <span class="label label-danger" style="font-size: 0.85em; letter-spacing: 1.5px;">SERIES II &bull; HEAVYWEIGHT BUILD</span>
+              <h2 style="text-transform: uppercase; font-weight: bold; margin-top: 12px; margin-bottom: 8px; color: #fff;">7-Ply Series</h2>
+              <p class="lead" style="color: #ccc; margin-bottom: 0; font-size: 1.05em;">Extra weight, crisp pop, and stacked 7-ply maple construction.</p>
+            </div>
           </div>
         </div>
 
         <div class="row justify-content-center">
-          <div class="col-lg-4 col-md-6" style="margin-bottom: 50px;">
-            <div class="sos-placeholder-box">Photo Coming Soon</div>
-            <h4 class="textColorBlack">Dyed Plies II &mdash; Green #1</h4>
-            <p class="text-muted" style="margin-bottom: 4px;">Size: 36.50mm</p>
-            <p class="text-muted" style="font-weight: bold;">$20.00</p>
-            <span class="btn btn-secondary btn-lg font-weight-bold disabled" style="border-radius: 0; cursor: not-allowed;">COMING SOON</span>
-          </div>
-
-          <div class="col-lg-4 col-md-6" style="margin-bottom: 50px;">
-            <div class="sos-placeholder-box">Photo Coming Soon</div>
-            <h4 class="textColorBlack">Dyed Plies II &mdash; Green #2</h4>
-            <p class="text-muted" style="margin-bottom: 4px;">Size: 36.50mm</p>
-            <p class="text-muted" style="font-weight: bold;">$20.00</p>
-            <span class="btn btn-secondary btn-lg font-weight-bold disabled" style="border-radius: 0; cursor: not-allowed;">COMING SOON</span>
-          </div>
-
-          <div class="col-lg-4 col-md-6" style="margin-bottom: 50px;">
-            <div class="sos-placeholder-box">Photo Coming Soon</div>
-            <h4 class="textColorBlack">Dyed Plies II &mdash; Grey #1</h4>
-            <p class="text-muted" style="margin-bottom: 4px;">Size: 34mm</p>
-            <p class="text-muted" style="font-weight: bold;">$20.00</p>
-            <span class="btn btn-secondary btn-lg font-weight-bold disabled" style="border-radius: 0; cursor: not-allowed;">COMING SOON</span>
-          </div>
-
-          <div class="col-lg-4 col-md-6" style="margin-bottom: 50px;">
-            <div class="sos-placeholder-box">Photo Coming Soon</div>
-            <h4 class="textColorBlack">Dyed Plies II &mdash; Grey #2</h4>
-            <p class="text-muted" style="margin-bottom: 4px;">Size: 34.10mm</p>
-            <p class="text-muted" style="font-weight: bold;">$20.00</p>
-            <span class="btn btn-secondary btn-lg font-weight-bold disabled" style="border-radius: 0; cursor: not-allowed;">COMING SOON</span>
-          </div>
-
-          <div class="col-lg-4 col-md-6" style="margin-bottom: 50px;">
-            <div class="sos-placeholder-box">Photo Coming Soon</div>
+          <!-- 7-Ply #1 (Dyed Ply Grey #3) -->
+          <div class="col-lg-6 col-md-8" style="margin-bottom: 50px;">
+            <div style="display: flex; justify-content: center; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap;">
+              <img src="imgs/SeriesII/SeriesIISeven%20PlyDyePlyGrey%233top.jpg" class="img-responsive" style="max-height: 240px; width: auto;" alt="7-Ply #1 Dyed Ply Grey #3 Top">
+              <img src="imgs/SeriesII/SeriesIISevenPlyDyePlyGrey%233bottom.jpg" class="img-responsive" style="max-height: 240px; width: auto;" alt="7-Ply #1 Dyed Ply Grey #3 Bottom">
+              <img src="imgs/SeriesII/SeriesIISevenPly%231DyePlyGrey%233side.jpg" class="img-responsive" style="max-height: 240px; width: auto;" alt="7-Ply #1 Dyed Ply Grey #3 Side Ply Stack">
+            </div>
             <h4 class="textColorBlack">7-Ply #1 (Dyed Ply Grey #3)</h4>
             <p class="text-muted" style="margin-bottom: 4px;">Size: 34mm &bull; 7-Ply Construction</p>
             <p class="text-muted" style="font-weight: bold;">$20.00</p>
-            <span class="btn btn-secondary btn-lg font-weight-bold disabled" style="border-radius: 0; cursor: not-allowed;">COMING SOON</span>
+            <a href="#" class="btn btn-danger btn-lg font-weight-bold" style="border-radius: 0;">BUY NOW</a>
           </div>
         </div>
       </div>
 
       <!-- ========================================================= -->
-      <!-- SERIES II: EXOTIC VENEER (PLACEHOLDERS)                   -->
+      <!-- SERIES II: DYED PLIES ($20.00)                            -->
+      <!-- ========================================================= -->
+      <div class="sos-cat-section" data-series="series2" data-sub="s2-dyed">
+        <div class="row justify-content-center" style="margin-top: 20px;">
+          <div class="col-lg-8">
+            <hr style="border-top: 2px solid #eee; margin-bottom: 40px;">
+            <span class="label label-danger" style="font-size: 0.8em; letter-spacing: 1px;">SERIES II</span>
+            <h2 class="textColorBlack" style="text-transform: uppercase; font-weight: bold; margin-top: 8px; margin-bottom: 6px;">Dyed Plies &mdash; Series II</h2>
+            <p class="lead text-muted" style="margin-bottom: 40px;">Fresh Series II dyed ply runs, including wide 36.50mm shapes and crisp grey stacks.</p>
+          </div>
+        </div>
+
+        <div class="row justify-content-center">
+          <!-- Dyed Plies II Green #1 -->
+          <div class="col-lg-4 col-md-6" style="margin-bottom: 50px;">
+            <div style="display: flex; justify-content: center; align-items: center; gap: 12px; margin-bottom: 15px;">
+              <img src="imgs/SeriesII/SeriesIIDyePlyGreen%231top.jpg" class="img-responsive" style="max-height: 240px; width: auto;" alt="Dyed Plies II Green 1 Top">
+              <img src="imgs/SeriesII/SeriesIIDyePlyGreen%231bottom.jpg" class="img-responsive" style="max-height: 240px; width: auto;" alt="Dyed Plies II Green 1 Bottom">
+            </div>
+            <h4 class="textColorBlack">Dyed Plies II &mdash; Green #1</h4>
+            <p class="text-muted" style="margin-bottom: 4px;">Size: 36.50mm</p>
+            <p class="text-muted" style="font-weight: bold;">$20.00</p>
+            <a href="#" class="btn btn-danger btn-lg font-weight-bold" style="border-radius: 0;">BUY NOW</a>
+          </div>
+
+          <!-- Dyed Plies II Green #2 -->
+          <div class="col-lg-4 col-md-6" style="margin-bottom: 50px;">
+            <div style="display: flex; justify-content: center; align-items: center; gap: 12px; margin-bottom: 15px;">
+              <img src="imgs/SeriesII/SeriesIIDyePlyGreen%232top.jpg" class="img-responsive" style="max-height: 240px; width: auto;" alt="Dyed Plies II Green 2 Top">
+              <img src="imgs/SeriesII/SeriesIIDyePlyGreen%232bottom.jpg" class="img-responsive" style="max-height: 240px; width: auto;" alt="Dyed Plies II Green 2 Bottom">
+            </div>
+            <h4 class="textColorBlack">Dyed Plies II &mdash; Green #2</h4>
+            <p class="text-muted" style="margin-bottom: 4px;">Size: 36.50mm</p>
+            <p class="text-muted" style="font-weight: bold;">$20.00</p>
+            <a href="#" class="btn btn-danger btn-lg font-weight-bold" style="border-radius: 0;">BUY NOW</a>
+          </div>
+
+          <!-- Dyed Plies II Grey #1 -->
+          <div class="col-lg-4 col-md-6" style="margin-bottom: 50px;">
+            <div style="display: flex; justify-content: center; align-items: center; gap: 12px; margin-bottom: 15px;">
+              <img src="imgs/SeriesII/SeriesIIDyePlyGrey%231top.jpg" class="img-responsive" style="max-height: 240px; width: auto;" alt="Dyed Plies II Grey 1 Top">
+              <img src="imgs/SeriesII/SeriesIIDyePlyGrey%231bottm.jpg" class="img-responsive" style="max-height: 240px; width: auto;" alt="Dyed Plies II Grey 1 Bottom">
+            </div>
+            <h4 class="textColorBlack">Dyed Plies II &mdash; Grey #1</h4>
+            <p class="text-muted" style="margin-bottom: 4px;">Size: 34mm</p>
+            <p class="text-muted" style="font-weight: bold;">$20.00</p>
+            <a href="#" class="btn btn-danger btn-lg font-weight-bold" style="border-radius: 0;">BUY NOW</a>
+          </div>
+
+          <!-- Dyed Plies II Grey #2 -->
+          <div class="col-lg-4 col-md-6" style="margin-bottom: 50px;">
+            <div style="display: flex; justify-content: center; align-items: center; gap: 12px; margin-bottom: 15px;">
+              <img src="imgs/SeriesII/SeriesIIDyePlyGrey%232top.jpg" class="img-responsive" style="max-height: 240px; width: auto;" alt="Dyed Plies II Grey 2 Top">
+              <img src="imgs/SeriesII/SeriesIIDyePlyGrey%232bottm.jpg" class="img-responsive" style="max-height: 240px; width: auto;" alt="Dyed Plies II Grey 2 Bottom">
+            </div>
+            <h4 class="textColorBlack">Dyed Plies II &mdash; Grey #2</h4>
+            <p class="text-muted" style="margin-bottom: 4px;">Size: 34.10mm</p>
+            <p class="text-muted" style="font-weight: bold;">$20.00</p>
+            <a href="#" class="btn btn-danger btn-lg font-weight-bold" style="border-radius: 0;">BUY NOW</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- SERIES II: EXOTIC VENEER ($20.00)                         -->
       <!-- ========================================================= -->
       <div class="sos-cat-section" data-series="series2" data-sub="s2-exotic">
         <div class="row justify-content-center" style="margin-top: 20px;">
@@ -274,41 +308,57 @@
             <hr style="border-top: 2px solid #eee; margin-bottom: 40px;">
             <span class="label label-danger" style="font-size: 0.8em; letter-spacing: 1px;">SERIES II</span>
             <h2 class="textColorBlack" style="text-transform: uppercase; font-weight: bold; margin-top: 8px; margin-bottom: 6px;">Exotic Veneer &mdash; Series II</h2>
-            <p class="lead text-muted" style="margin-bottom: 40px;">Second-generation exotic face veneers paired with dyed core plies. Dropping soon.</p>
+            <p class="lead text-muted" style="margin-bottom: 40px;">Second-generation exotic face veneers paired with dyed core plies.</p>
           </div>
         </div>
 
         <div class="row justify-content-center">
+          <!-- Exotic Series II #1 -->
           <div class="col-lg-4 col-md-6" style="margin-bottom: 50px;">
-            <div class="sos-placeholder-box">Photo Coming Soon</div>
+            <div style="display: flex; justify-content: center; align-items: center; gap: 12px; margin-bottom: 15px;">
+              <img src="imgs/SeriesII/SeriesIIExotic%231top.jpg" class="img-responsive" style="max-height: 240px; width: auto;" alt="Exotic Series II 1 Top">
+              <img src="imgs/SeriesII/SeriesIIExotic%231bottom.jpg" class="img-responsive" style="max-height: 240px; width: auto;" alt="Exotic Series II 1 Bottom">
+            </div>
             <h4 class="textColorBlack">Exotic Series II #1</h4>
             <p class="text-muted" style="margin-bottom: 4px;">Size: 34mm</p>
             <p class="text-muted" style="font-weight: bold;">$20.00</p>
-            <span class="btn btn-secondary btn-lg font-weight-bold disabled" style="border-radius: 0; cursor: not-allowed;">COMING SOON</span>
+            <a href="#" class="btn btn-danger btn-lg font-weight-bold" style="border-radius: 0;">BUY NOW</a>
           </div>
 
+          <!-- Exotic Series II #2 -->
           <div class="col-lg-4 col-md-6" style="margin-bottom: 50px;">
-            <div class="sos-placeholder-box">Photo Coming Soon</div>
+            <div style="display: flex; justify-content: center; align-items: center; gap: 12px; margin-bottom: 15px;">
+              <img src="imgs/SeriesII/SeriesIIExotic%232top.jpg" class="img-responsive" style="max-height: 240px; width: auto;" alt="Exotic Series II 2 Top">
+              <img src="imgs/SeriesII/SeriesIIExotic%232bottom.jpg" class="img-responsive" style="max-height: 240px; width: auto;" alt="Exotic Series II 2 Bottom">
+            </div>
             <h4 class="textColorBlack">Exotic Series II #2</h4>
             <p class="text-muted" style="margin-bottom: 4px;">Size: 34.30mm</p>
             <p class="text-muted" style="font-weight: bold;">$20.00</p>
-            <span class="btn btn-secondary btn-lg font-weight-bold disabled" style="border-radius: 0; cursor: not-allowed;">COMING SOON</span>
+            <a href="#" class="btn btn-danger btn-lg font-weight-bold" style="border-radius: 0;">BUY NOW</a>
           </div>
 
+          <!-- Exotic Series II #3 -->
           <div class="col-lg-4 col-md-6" style="margin-bottom: 50px;">
-            <div class="sos-placeholder-box">Photo Coming Soon</div>
+            <div style="display: flex; justify-content: center; align-items: center; gap: 12px; margin-bottom: 15px;">
+              <img src="imgs/SeriesII/SeriesIIExotic%233top.jpg" class="img-responsive" style="max-height: 240px; width: auto;" alt="Exotic Series II 3 Top">
+              <img src="imgs/SeriesII/SeriesIIExotic%233bottom.jpg" class="img-responsive" style="max-height: 240px; width: auto;" alt="Exotic Series II 3 Bottom">
+            </div>
             <h4 class="textColorBlack">Exotic Series II #3</h4>
             <p class="text-muted" style="margin-bottom: 4px;">Size: 34.10mm</p>
             <p class="text-muted" style="font-weight: bold;">$20.00</p>
-            <span class="btn btn-secondary btn-lg font-weight-bold disabled" style="border-radius: 0; cursor: not-allowed;">COMING SOON</span>
+            <a href="#" class="btn btn-danger btn-lg font-weight-bold" style="border-radius: 0;">BUY NOW</a>
           </div>
 
+          <!-- Exotic Series II #4 -->
           <div class="col-lg-4 col-md-6" style="margin-bottom: 50px;">
-            <div class="sos-placeholder-box">Photo Coming Soon</div>
+            <div style="display: flex; justify-content: center; align-items: center; gap: 12px; margin-bottom: 15px;">
+              <img src="imgs/SeriesII/SeriesIIExotic%234top.jpg" class="img-responsive" style="max-height: 240px; width: auto;" alt="Exotic Series II 4 Top">
+              <img src="imgs/SeriesII/SeriesIIExotic%234bottom.jpg" class="img-responsive" style="max-height: 240px; width: auto;" alt="Exotic Series II 4 Bottom">
+            </div>
             <h4 class="textColorBlack">Exotic Series II #4</h4>
             <p class="text-muted" style="margin-bottom: 4px;">Size: 34.20mm</p>
             <p class="text-muted" style="font-weight: bold;">$20.00</p>
-            <span class="btn btn-secondary btn-lg font-weight-bold disabled" style="border-radius: 0; cursor: not-allowed;">COMING SOON</span>
+            <a href="#" class="btn btn-danger btn-lg font-weight-bold" style="border-radius: 0;">BUY NOW</a>
           </div>
         </div>
       </div>
@@ -813,7 +863,6 @@
       let activeSub = "all";
 
       function applyFilter() {
-        // Show only relevant subcategory buttons for the selected series
         subBtns.forEach(function (btn) {
           const parent = btn.dataset.parent;
           if (parent === "all" || activeSeries === "all" || parent === activeSeries) {
@@ -823,14 +872,12 @@
           }
         });
 
-        // Show/hide product sections
         sections.forEach(function (sec) {
           const matchSeries = activeSeries === "all" || sec.dataset.series === activeSeries;
           const matchSub = activeSub === "all" || sec.dataset.sub === activeSub;
           sec.style.display = (matchSeries && matchSub) ? "block" : "none";
         });
 
-        // Update breadcrumb text
         const seriesLabel =
           activeSeries === "series2" ? "Series II" :
           activeSeries === "series1" ? "Series I" : "All Series";
@@ -857,7 +904,6 @@
           btn.classList.add("active");
           activeSub = btn.dataset.sub;
 
-          // Auto-sync top Series button if user clicks a specific subcategory while on "All"
           const parent = btn.dataset.parent;
           if (parent !== "all" && activeSeries !== parent) {
             activeSeries = parent;
