@@ -76,7 +76,7 @@
     }
   }
 
-  function calculateShipping(cartItems) {
+function calculateShipping(cartItems) {
     let shirtCount = 0;
     let boardCount = 0;
 
@@ -91,10 +91,10 @@
     if (shirtCount === 0 && boardCount === 0) return 0;
 
     if (shirtCount === 0) {
-      return 2.50 + Math.max(0, boardCount - 1) * 0.50;
+      return 5.25 + Math.max(0, boardCount - 1) * 2.75;
     }
 
-    return 5.00 + Math.max(0, shirtCount - 1) * 1.50;
+    return 6.25 + Math.max(0, shirtCount - 1) * 3.00;
   }
 
   function injectCartDOM() {
